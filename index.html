@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Epic Lore Compendium: Dune • Middle‑earth • Westeros</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Epic Lore Compendium: Dune • Middle‑earth • Westeros</h1>
+      <p class="subtitle">A fan archive of comparative essays and notes</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <nav id="toc-list"></nav>
+    </aside>
+
+    <section class="content">
+      <article>
+        <h2 id="intro">Introduction</h2>
+        <p>Welcome — this is a starter site for notes and short essays comparing Dune, Middle‑earth, and Westeros.</p>
+
+        <h2 id="featured">Featured</h2>
+        <p>See the <a href="/posts/example-post.html">example post</a> for a longer sample entry.</p>
+
+        <h2 id="about">About this archive</h2>
+        <p>Content is community-curated by the site owner.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>&copy; 2026 bugvilla6-cloud — Epic Lore Compendium</p>
+  </footer>
+
+  <script>
+    // Build a simple TOC from h2 elements on the page
+    (function buildTOC(){
+      try {
+        const tocRoot = document.getElementById('toc-list');
+        if (!tocRoot) return;
+        const headings = Array.from(document.querySelectorAll('main .content h2'));
+        if (!headings.length) {
+          tocRoot.innerHTML = '<p><em>No headings found.</em></p>';
+          return;
+        }
+        const ul = document.createElement('ul');
+        headings.forEach(h => {
+          if (!h.id) {
+            // give heading a safe id if missing
+            h.id = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          }
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        tocRoot.appendChild(ul);
+      } catch (e) {
+        console.error('TOC build error', e);
+      }
+    })();
+  </script>
+</body>
+</html>
